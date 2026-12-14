@@ -1,0 +1,5 @@
+<div class="post-meta">
+  <time datetime="{{ post.date_added|date:'c' }}">{{ post.date_added|date:"Y年n月j日" }}</time>
+  <span class="meta-separator" aria-hidden="true">/</span>
+  <span>作者 · {{ post.owner.username }}</span>
+</div>

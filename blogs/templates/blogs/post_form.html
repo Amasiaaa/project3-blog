@@ -1,0 +1,44 @@
+{% extends 'blogs/base.html' %}
+{% block title %}{% if is_edit %}编辑文章{% else %}写文章{% endif %} · 昱智的学习手记{% endblock %}
+
+{% block content %}
+<div class="container editor-layout">
+  <nav class="breadcrumb" aria-label="当前位置">
+    <a href="{% url 'blogs:home' %}">首页</a><span aria-hidden="true">/</span>
+    {% if is_edit %}<a href="{% url 'blogs:post_detail' post.pk %}">文章正文</a><span aria-hidden="true">/</span>{% endif %}
+    <span aria-current="page">{% if is_edit %}编辑文章{% else %}写文章{% endif %}</span>
+  </nav>
+  <div class="editor-heading">
+    <p class="eyebrow">{% if is_edit %}MAKE YOUR NOTES BETTER{% else %}SOMETHING WORTH REMEMBERING{% endif %}</p>
+    <h1>{% if is_edit %}让这篇记录更完整。{% else %}今天，想记录些什么？{% endif %}</h1>
+    <p>{% if is_edit %}继续完善你的文章，保存后即可查看最新内容。{% else %}把新的收获写下来，让每一次尝试都有迹可循。{% endif %}</p>
+  </div>
+  <div class="editor-grid">
+    <section class="form-card editor-card" aria-label="{% if is_edit %}编辑文章{% else %}新建文章{% endif %}表单">
+      <form method="post" action="{{ request.path }}">
+        {% csrf_token %}
+        {% if form.errors %}<div class="form-alert" role="alert">还有一些内容需要检查，请根据下方提示修改。</div>{% endif %}
+        {% for field in form %}
+        <div class="form-field">
+          {{ field.label_tag }}
+          {{ field }}
+          {% if field.help_text %}<p class="field-help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}
+          {% if field.errors %}<div class="field-errors" role="alert">{{ field.errors }}</div>{% endif %}
+        </div>
+        {% endfor %}
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">{% if is_edit %}保存修改{% else %}发布文章{% endif %}</button>
+          <a class="button button-secondary" href="{% if is_edit %}{% url 'blogs:post_detail' post.pk %}{% else %}{% url 'blogs:home' %}{% endif %}">取消</a>
+        </div>
+      </form>
+    </section>
+    <aside class="editor-aside" aria-labelledby="writing-tip-title">
+      <span class="editor-aside-mark" aria-hidden="true">昱</span>
+      <h2 id="writing-tip-title">给记录留一点空间</h2>
+      <p>不必一开始就写得完美。一小段收获、一个解决的问题，都是值得留下的进步。</p>
+      <div class="writing-account"><span>当前作者</span><strong>{{ user.username }}</strong></div>
+      <p class="writing-note">发布后所有人都可以阅读，文章作者可以随时回来修改。</p>
+    </aside>
+  </div>
+</div>
+{% endblock %}

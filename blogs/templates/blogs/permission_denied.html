@@ -1,0 +1,16 @@
+{% extends 'blogs/base.html' %}
+{% block title %}无权编辑 · 昱智的学习手记{% endblock %}
+
+{% block content %}
+<section class="container permission-layout" aria-labelledby="permission-title">
+  <span class="permission-mark" aria-hidden="true">403</span>
+  <p class="eyebrow">THIS NOTE BELONGS TO ITS AUTHOR</p>
+  <h1 id="permission-title">这篇文章只能由作者编辑。</h1>
+  <p>你当前登录的账号是 <strong>{{ user.username }}</strong>，<br>《{{ post.title }}》的作者是 <strong>{{ post.owner.username }}</strong>。</p>
+  <p class="permission-note">你仍然可以阅读全文，也可以写一篇自己的学习记录。</p>
+  <div class="permission-actions">
+    <a class="button button-primary" href="{% url 'blogs:post_detail' post.pk %}">返回文章</a>
+    <a class="button button-secondary" href="{% url 'blogs:new_post' %}">写自己的文章</a>
+  </div>
+</section>
+{% endblock %}

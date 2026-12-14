@@ -1,0 +1,33 @@
+{% extends 'blogs/base.html' %}
+
+{% block title %}{{ post.title }} · 昱智的学习手记{% endblock %}
+{% block description %}{{ post.text|truncatechars:140 }}{% endblock %}
+
+{% block content %}
+<div class="container reading-layout">
+  <nav class="breadcrumb" aria-label="当前位置">
+    <a href="{% url 'blogs:home' %}">首页</a><span aria-hidden="true">/</span><a href="{% url 'blogs:home' %}#articles">文章</a><span aria-hidden="true">/</span><span aria-current="page">正文</span>
+  </nav>
+  <article class="full-post" aria-labelledby="post-title">
+    <header class="post-header">
+      <p class="eyebrow">A NOTE FROM MY LEARNING JOURNEY</p>
+      <h1 id="post-title">{{ post.title }}</h1>
+      <div class="post-header-meta">
+        {% include 'blogs/includes/post_meta.html' %}
+        {% if user.is_authenticated and user.pk == post.owner_id %}
+        <a class="button button-secondary edit-post-link" href="{% url 'blogs:edit_post' post.pk %}">编辑文章</a>
+        {% endif %}
+      </div>
+    </header>
+    <div class="post-body">{{ post.text|linebreaks }}</div>
+    <footer class="post-end">
+      <span class="end-mark" aria-hidden="true">✦</span>
+      <p>记录，让每一次学习都有迹可循。</p>
+    </footer>
+  </article>
+  <div class="reading-bottom">
+    <a class="button button-secondary" href="{% url 'blogs:home' %}#articles">返回全部文章</a>
+    <span class="reading-signature">昱智的学习手记</span>
+  </div>
+</div>
+{% endblock %}

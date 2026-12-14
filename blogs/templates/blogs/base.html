@@ -1,0 +1,59 @@
+{% load static %}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{% block description %}王昱智的 Python 学习手记，记录数据处理、可视化与 Web 开发中的学习和实践。{% endblock %}">
+  <title>{% block title %}昱智的学习手记 · Python 与一点点进步{% endblock %}</title>
+  <link rel="icon" href="{% static 'blogs/favicon.svg' %}" type="image/svg+xml">
+  <link rel="stylesheet" href="{% static 'blogs/site.css' %}">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">跳到主要内容</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{% url 'blogs:home' %}" aria-label="昱智的学习手记首页">
+        <span class="brand-mark" aria-hidden="true">昱</span>
+        <span>昱智的学习手记<span class="brand-caption">A LITTLE PROGRESS, EVERY DAY.</span></span>
+      </a>
+      <div class="header-right">
+      <nav class="main-nav" aria-label="主导航">
+        <a href="{% url 'blogs:home' %}"{% if is_home %} class="is-active" aria-current="page"{% endif %}>首页</a>
+        <a href="{% url 'blogs:home' %}#articles"{% if is_articles %} class="is-active"{% endif %}>文章</a>
+        <a href="{% url 'blogs:home' %}#about">关于我</a>
+        {% if user.is_staff %}<a class="admin-link" href="{% url 'admin:index' %}">管理后台</a>{% endif %}
+      </nav>
+      <div class="account-nav" role="group" aria-label="账号操作">
+        {% if user.is_authenticated %}
+        <span class="current-user" title="当前账号：{{ user.username }}">{{ user.username }}</span>
+        <a class="nav-write" href="{% url 'blogs:new_post' %}">写文章</a>
+        <form method="post" action="{% url 'blogs:logout' %}">
+          {% csrf_token %}<button class="logout-button" type="submit">退出</button>
+        </form>
+        {% else %}
+        <a class="login-link" href="{% url 'blogs:login' %}">登录</a>
+        <a class="nav-write" href="{% url 'blogs:new_post' %}">写文章</a>
+        {% endif %}
+      </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    {% if messages %}
+    <div class="container message-list" role="status" aria-live="polite">
+      {% for message in messages %}<p class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}
+    </div>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© {% now "Y" %} 王昱智 <span class="footer-divider">/</span> 学习、实践，然后记录。</p>
+      <a href="#top">回到顶部</a>
+    </div>
+  </footer>
+</body>
+</html>

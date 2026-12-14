@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="400" viewBox="0 0 520 400" fill="none">
+  <defs>
+    <linearGradient id="cover" x1="180" y1="58" x2="360" y2="330" gradientUnits="userSpaceOnUse"><stop stop-color="#5279EE"/><stop offset="1" stop-color="#2F51C9"/></linearGradient>
+    <linearGradient id="paper" x1="194" y1="120" x2="385" y2="340" gradientUnits="userSpaceOnUse"><stop stop-color="white"/><stop offset="1" stop-color="#F2F5FF"/></linearGradient>
+    <filter id="shadow" x="58" y="26" width="414" height="371" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="17" stdDeviation="16" flood-color="#3159D7" flood-opacity=".13"/></filter>
+  </defs>
+  <circle cx="269" cy="202" r="151" fill="#EAF0FF"/>
+  <circle cx="269" cy="202" r="179" stroke="#DDE6FD" stroke-dasharray="3 8"/>
+  <path d="M72 332h371" stroke="#D7E0F4" stroke-width="2" stroke-linecap="round"/>
+  <g filter="url(#shadow)" transform="rotate(-9 260 200)">
+    <rect x="133" y="66" width="238" height="266" rx="13" fill="url(#cover)"/>
+    <path d="M148 66v266" stroke="#2547BA" stroke-width="3"/>
+    <rect x="174" y="97" width="207" height="238" rx="7" fill="#DEE6FA"/>
+    <rect x="169" y="91" width="207" height="238" rx="7" fill="url(#paper)"/>
+    <path d="M195 143h149M195 169h149M195 195h149M195 221h149M195 247h149M195 273h149M195 299h103" stroke="#DDE5F7" stroke-width="1.5"/>
+    <path d="M218 110v202" stroke="#F1C8CD" stroke-width="1.5"/>
+    <rect x="247" y="117" width="93" height="25" rx="5" fill="#EEF2FF"/>
+    <text x="258" y="134" fill="#3159D7" font-family="Consolas,monospace" font-size="12" letter-spacing="1">my notes</text>
+    <path d="m255 186-15 15 15 15m51-30 15 15-15 15m-20-43-10 55" stroke="#4166DD" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M239 254h40m-40 10h81" stroke="#B5C7F5" stroke-width="4" stroke-linecap="round"/>
+    <path d="m243 285 7 7 15-16" stroke="#4D9F93" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M278 286h43" stroke="#B5C7F5" stroke-width="4" stroke-linecap="round"/>
+    <path d="M159 111h17m-17 37h17m-17 37h17m-17 37h17m-17 37h17m-17 37h17" stroke="#A7BBF4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="rotate(26 388 239)">
+    <rect x="381" y="142" width="15" height="151" rx="3" fill="#F1B45F"/>
+    <path d="M386 156v124" stroke="#FFD78D" stroke-width="4"/>
+    <rect x="381" y="141" width="15" height="17" rx="3" fill="#E7A0A9"/>
+    <path d="M381 158h15" stroke="#E6EAF3" stroke-width="7"/>
+    <path d="m381 293 7.5 22 7.5-22" fill="#E9CFAB"/>
+    <path d="m386 308 2.5 7 2.5-7" fill="#35446B"/>
+  </g>
+  <g transform="rotate(8 110 117)">
+    <rect x="62" y="87" width="94" height="62" rx="15" fill="white" stroke="#E1E8F7"/>
+    <text x="85" y="127" fill="#3159D7" font-size="29" font-family="Consolas,monospace" font-weight="bold">Py</text>
+    <circle cx="137" cy="105" r="3" fill="#E8B950"/>
+  </g>
+  <rect x="324" y="58" width="89" height="36" rx="18" fill="white" stroke="#DDE6F6"/>
+  <path d="m339 76 4 4 7-8" stroke="#4A968A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="358" y="81" fill="#526382" font-family="Arial,sans-serif" font-size="12">+1 idea</text>
+  <path d="m95 257 0 12m-6-6h12M427 170v12m-6-6h12" stroke="#9AAFEA" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="116" cy="309" r="5" fill="#F1C97C"/>
+  <circle cx="419" cy="278" r="4" fill="#B6C7F3"/>
+</svg>
